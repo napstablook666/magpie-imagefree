@@ -9,6 +9,7 @@
     "common.mjs",
     "providers/",
     "README.md",
+    "README.en.md",
     "LICENSE",
     "install.ps1",
     "install.cmd"

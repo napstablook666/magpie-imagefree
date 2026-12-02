@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p staging/magpie-imagefree dist
-          cp package.json index.mjs common.mjs README.md LICENSE install.ps1 install.cmd staging/magpie-imagefree/
+          cp package.json index.mjs common.mjs README.md README.en.md LICENSE install.ps1 install.cmd staging/magpie-imagefree/
           cp -r providers staging/magpie-imagefree/
           (cd staging && zip -qr "../dist/magpie-imagefree-${GITHUB_REF_NAME}.zip" magpie-imagefree)
           (cd staging && tar -czf "../dist/magpie-imagefree-${GITHUB_REF_NAME}.tar.gz" magpie-imagefree)
