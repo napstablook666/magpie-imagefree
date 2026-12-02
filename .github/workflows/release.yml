@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate
+        run: |
+          node --check index.mjs
+          node --check common.mjs
+          node --check providers/imagefree.mjs
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          mkdir -p staging/magpie-imagefree dist
+          cp package.json index.mjs common.mjs README.md LICENSE install.ps1 install.cmd staging/magpie-imagefree/
+          cp -r providers staging/magpie-imagefree/
+          (cd staging && zip -qr "../dist/magpie-imagefree-${GITHUB_REF_NAME}.zip" magpie-imagefree)
+          (cd staging && tar -czf "../dist/magpie-imagefree-${GITHUB_REF_NAME}.tar.gz" magpie-imagefree)
+          ls -lh dist
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.zip
+            dist/*.tar.gz
+          generate_release_notes: true

@@ -1,0 +1,40 @@
+{
+  "name": "magpie-imagefree",
+  "version": "0.1.1",
+  "description": "ImageFree.net free text-to-image provider for Magpie.",
+  "type": "module",
+  "main": "index.mjs",
+  "files": [
+    "index.mjs",
+    "common.mjs",
+    "providers/",
+    "README.md",
+    "LICENSE",
+    "install.ps1",
+    "install.cmd"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/napstablook666/magpie-imagefree.git"
+  },
+  "homepage": "https://github.com/napstablook666/magpie-imagefree#readme",
+  "bugs": {
+    "url": "https://github.com/napstablook666/magpie-imagefree/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "magpie",
+    "magpie-plugin",
+    "image-generation",
+    "imagefree"
+  ],
+  "magpie": {
+    "name": "ImageFree 免费生图",
+    "summary": {
+      "en": "ImageFree.net's free text-to-image endpoint as an image model in Magpie.",
+      "zh": "把 ImageFree.net 的免费文生图接成 Magpie 里可选的图像模型。"
+    }
+  }
+}
